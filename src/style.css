@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 10 12 18; --card: 22 26 38; --edge: 60 70 95;
+  --ink: 240 244 255; --muted: 160 170 195; --accent: 99 102 241; --radius: 20px;
+}
+html.light { --surface: 242 245 252; --card: 255 255 255; --edge: 210 218 235; --ink: 18 24 40; --muted: 90 100 125; }
+html.oled { --surface: 0 0 0; --card: 8 8 10; --edge: 40 40 46; }
+
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--edge)) transparent; }
+body { margin: 0; overflow: hidden; color: rgb(var(--ink)); background: rgb(var(--surface)); font-family: Inter, "Segoe UI", system-ui, sans-serif; user-select: none; }
+.glass { background: rgb(var(--card) / .72); border: 1px solid rgb(var(--edge) / .55); backdrop-filter: blur(18px); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.bento { border-radius: var(--radius); }
+.spring { transition: transform .35s cubic-bezier(.2,1.4,.4,1), box-shadow .3s ease; }
+.spring:hover { transform: translateY(-4px) scale(1.015); }
